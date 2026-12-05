@@ -169,5 +169,23 @@ html { scroll-padding-top: 16px; }
   .hero header nav.open { display: flex; flex-direction: column; gap: 0; }
   .hero header nav a { min-height: 41px; }
   .hero-image .vertical-label { display: none; }
-  .hero-copy { margin-block-start: 0; }
+  .hero-copy {
+    margin-block-start: 0;
+    padding-block: 18px 22px;
+    gap: 12px;
+  }
+
+  /* Keep the page heading available to assistive technology on narrow screens. */
+  .hero-copy h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .hero-copy p { margin-bottom: 0; }
+  .hero-copy .hero-note { margin-top: 2px; }
 }
