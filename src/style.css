@@ -93,3 +93,54 @@
   .hero-copy .button, .hero-copy .button:hover { background: var(--olive); color: white; }
   .hero-copy .button:focus-visible { outline-color: var(--olive); }
 }
+
+/* Keep navigation compact and put the shop controls on the hero photo. */
+.announcement { padding-block: 6px; }
+.header-inner { height: 62px; }
+.header-inner .logo { font-size: 34px; }
+.header-inner .logo span { margin-top: 6px; }
+
+.hero { position: relative; }
+
+.hero-tools {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: clamp(14px, 2.4vw, 36px);
+  inset-inline-end: clamp(16px, 5vw, 96px);
+  gap: 7px;
+  padding: 5px;
+  border-radius: 999px;
+  background: #faf9f5;
+  color: var(--olive);
+  box-shadow: 0 3px 14px #262b2433;
+}
+
+.hero-tools button, .header-inner .mobile-menu {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.header-inner .mobile-menu { display: none; }
+
+.hero-tools button:hover, .hero-tools button[aria-pressed='true'],
+.header-inner .mobile-menu:hover { background: #e8ecdf; }
+
+.hero-tools :focus-visible { outline-offset: -2px; }
+.hero-tools .bag b { top: -1px; left: -1px; }
+
+.hero-image .vertical-label {
+  top: clamp(76px, 8vw, 110px);
+  left: clamp(19px, 5.4vw, 102px);
+}
+
+@media (max-width: 650px) {
+  .header-inner { height: 54px; }
+  .header-inner .logo { font-size: 29px; }
+  .header-inner nav { top: 100%; }
+  .header-inner .mobile-menu { display: grid; }
+  .hero-image .vertical-label { display: none; }
+}
