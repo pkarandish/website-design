@@ -229,3 +229,42 @@ body{background:radial-gradient(ellipse at 98% 38%,#e9eddf75,transparent 32%),va
 @media(max-width:360px){.hero .header-inner{padding-inline:10px}.hero header .tools{gap:3px}.hero header .tools button{width:30px;height:32px}.header-inner .logo{font-size:24px}.header-inner .logo span{letter-spacing:1px;font-size:5px}}
 @media(prefers-reduced-motion:reduce){.hero-ambient,.hero-sheen{animation:none}.hero-sheen{display:none}.hero-ambient{opacity:.15}.hero header .tools button:hover,.categories button:hover,.heart:hover{transform:none}}
 .hero{overflow:hidden}
+
+/* The full artwork and the benefits strip fit together in the desktop viewport. */
+@media(min-width:761px){
+ .hero{height:min(660px,calc(100svh - 126px));min-height:360px;grid-template-areas:"banner"}
+ .hero-image{height:100%;min-height:0;grid-area:banner;background:#454b3b}
+ .hero-image:before{content:'';position:absolute;inset:-30px;background:url('/assets/hero-kitchen.webp') center/cover;filter:blur(25px);opacity:.4}
+ .hero-image>img{height:100%;width:100%;object-fit:contain;object-position:center}
+ .hero-copy{margin-block-start:64px;padding:24px clamp(28px,5vw,80px);align-self:center;max-width:52%}
+ .hero h1{font-size:clamp(29px,3vw,44px);line-height:1.45;margin:15px 0}
+ .hero-copy p{font-size:11px;line-height:1.9;margin-bottom:20px}
+ .hero-note{margin-top:20px}.hero-copy .button{min-height:44px;padding:12px 23px}
+ .hero .vertical-label{font-size:8px;top:106px;letter-spacing:2px}
+ .benefits{min-height:108px;padding-block:20px}
+}
+@media(min-width:761px) and (max-height:650px){.hero .header-inner{height:78px}.hero-copy{margin-block-start:66px;padding-block:12px}.hero h1{font-size:28px;line-height:1.35;margin:10px 0}.hero-copy p{font-size:10px;margin-bottom:13px}.hero-note{margin-top:12px;font-size:9px}.hero-copy .eyebrow{font-size:9px}.hero .vertical-label{top:90px}}
+@media(max-width:760px){
+ .hero{grid-template-areas:"banner";height:auto;min-height:0}
+ .hero-image{grid-area:banner;min-height:0}
+ .hero-image>img{position:static;height:auto;width:100%;object-fit:contain}
+ .hero-image:after{background:linear-gradient(to bottom,#17201544,transparent 45%,#17201545)}
+ .hero-copy{grid-area:banner;align-self:end;justify-self:start;margin:0;padding:0 18px 16px;z-index:2;width:auto}
+ .hero-copy .eyebrow,.hero-copy p,.hero-copy .hero-note{display:none}
+ .hero-copy .button{min-height:35px;padding:8px 13px;font-size:10px;gap:12px;border:1px solid #ffffff99;border-radius:12px;background:linear-gradient(135deg,#ffffffda,#ffffffa3);color:#293b25;backdrop-filter:blur(12px);box-shadow:var(--glass-shadow)}
+ .hero-copy .button:hover{background:#ffffffe8;color:#293b25}.hero-copy .button svg{width:15px;height:15px}
+ .hero-copy h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .hero-ambient,.hero-sheen{bottom:0}
+}
+/* Brand navigation is ready for future product.brand values. */
+.section.brands-section{position:relative;width:calc(100% - 80px);max-width:1190px;padding:32px;margin:42px auto;border:1px solid #dfe4d5;border-radius:26px;background:linear-gradient(140deg,#ffffffd9,#eef1e6b3);box-shadow:inset 0 1px 0 white,0 14px 45px #43523a06}
+.brands-hint{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted)}
+.brands-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.brand-card{padding:18px 17px 13px;min-width:0;border:1px solid #e0e5d7;border-radius:17px;background:#ffffffa8;text-align:right;transition:transform .25s,box-shadow .25s,border-color .25s}
+.brand-card:hover{transform:translateY(-3px);border-color:#b4c29f;box-shadow:0 10px 20px #43523a0b}.brand-card[aria-pressed='true']{border-color:var(--olive);background:#e8eddf;box-shadow:inset 0 0 0 1px var(--olive)}
+.brand-mark{height:64px;display:flex;justify-content:center;align-items:center;margin-bottom:14px}.brand-mark img{object-fit:contain;width:100%;max-width:120px;height:40px}.brand-ninja img{height:48px;max-width:108px}.brand-braun img{height:49px}.brand-philips img,.brand-kenwood img{height:28px}.brand-nutricook img{height:28px}.brand-tefal img{height:38px}
+.brand-wordmark{font-family:Arial,sans-serif;font-size:28px;letter-spacing:1px;font-weight:700;color:#293029}.brand-enzo .brand-wordmark{letter-spacing:3px;text-transform:uppercase}.brand-maier .brand-wordmark{font-style:italic}.brand-nova .brand-wordmark{letter-spacing:4px;text-transform:uppercase;font-weight:500}.brand-limon .brand-wordmark{font-family:Georgia,serif;font-size:31px;font-style:italic;font-weight:500;letter-spacing:0}
+.brand-label{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e8ebdf;padding-top:12px;font-size:10px;color:var(--muted)}
+.brands-footnote{font-size:10px;color:var(--muted);margin:22px 0 0;line-height:2}.brand-filter{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid #dce4ce;background:#edf1e5;border-radius:12px;margin:0 0 24px;font-size:11px}.brand-filter button{display:inline-flex;align-items:center;gap:7px;font-size:10px}.brand-filter span{display:flex;gap:8px}.brand-filter b{font-family:Arial,sans-serif}
+@media(max-width:760px){.section.brands-section{width:calc(100% - 28px);padding:22px 14px;margin:25px auto;border-radius:20px}.brands-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.brands-hint{display:none}.brand-card{padding:13px 15px}.brand-mark{height:57px;margin-bottom:10px}.brand-wordmark{font-size:25px}.brands-footnote{font-size:9px}.brand-filter{padding:10px;flex-wrap:wrap;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.brand-card:hover{transform:none}}
